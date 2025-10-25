@@ -1,122 +1,107 @@
-Sistem Permintaan Surat Keterangan Mahasiswa Aktif (SKM)
+# Sistem Permintaan Surat Keterangan Mahasiswa Aktif (SKM)
 
-Aplikasi web backend berbasis Spring Boot untuk mengelola alur permintaan Surat Keterangan Mahasiswa Aktif (SKM) di STIS, melibatkan peran Mahasiswa, Staf Kemahasiswaan, dan Administrator.
+Aplikasi web backend berbasis Spring Boot untuk mengelola alur permintaan Surat Keterangan Mahasiswa Aktif (SKM) di STIS, melibatkan peran Mahasiswa, Staf Kemahasisaan, dan Administrator.
 
-Fitur Utama
+---
 
-Autentikasi & Otorisasi:
+## ✨ Fitur Utama
 
-Registrasi pengguna baru (default role Mahasiswa).
+### Autentikasi & Otorisasi
+* Registrasi pengguna baru (default role Mahasiswa).
+* Login menggunakan email dan password.
+* Keamanan API menggunakan JSON Web Tokens (JWT).
+* Pembatasan akses endpoint berdasarkan peran (Role-Based Access Control) menggunakan Spring Security (`@PreAuthorize`).
 
-Login menggunakan email dan password.
+### Manajemen Pengguna
+* Pengguna dapat mengganti password sendiri.
+* Admin dapat melihat daftar semua pengguna.
+* Admin dapat menghapus akun pengguna (selain Admin).
 
-Keamanan API menggunakan JSON Web Tokens (JWT).
+### Alur Pengajuan Surat
+* Mahasiswa dapat membuat pengajuan SKM baru.
+* Mahasiswa dapat melihat riwayat pengajuan miliknya.
+* Staf Kemahasiswaan dapat melihat semua pengajuan yang masuk.
+* Staf Kemahasiswaan dapat menyetujui (SELESAI) atau menolak (DITOLAK) pengajuan.
 
-Pembatasan akses endpoint berdasarkan peran (Role-Based Access Control) menggunakan Spring Security (@PreAuthorize).
+### Manajemen Profil
+* Mahasiswa dapat melihat dan mengedit detail profilnya (Nama, NIM, Kelas).
+* Staf Kemahasiswaan dapat melihat dan mengedit detail profilnya (Nama, NIP).
 
-Manajemen Pengguna:
+### (Otomatis) Pembuatan Akun Admin
+* Akun admin default (`admin@stis.ac.id`) dibuat secara otomatis saat aplikasi pertama kali dijalankan.
 
-Pengguna dapat mengganti password sendiri.
+---
 
-Admin dapat melihat daftar semua pengguna.
+## 💻 Teknologi yang Digunakan
 
-Admin dapat menghapus akun pengguna (selain Admin).
+* **Backend:** Java, Spring Boot 3.x
+* **Database:** MySQL
+* **Akses Data:** Spring Data JPA, Hibernate
+* **Keamanan:** Spring Security 6.x, JWT (jjwt library)
+* **Validasi:** Jakarta Bean Validation (Hibernate Validator)
+* **API Documentation:** Springdoc OpenAPI (Swagger UI)
+* **Build Tool:** Maven
+* **Utilities:** Lombok
 
-Alur Pengajuan Surat:
+---
 
-Mahasiswa dapat membuat pengajuan SKM baru.
+## 🚀 Memulai Aplikasi
 
-Mahasiswa dapat melihat riwayat pengajuan miliknya.
+### Prasyarat
+* Java Development Kit (JDK) 17 atau lebih baru.
+* Apache Maven 3.6 atau lebih baru.
+* Server Database MySQL yang sedang berjalan.
 
-Staf Kemahasiswaan dapat melihat semua pengajuan yang masuk.
+### Instalasi & Konfigurasi
 
-Staf Kemahasiswaan dapat menyetujui (SELESAI) atau menolak (DITOLAK) pengajuan.
+1.  **Clone Repository:**
+    ```bash
+    git clone [URL_GITLAB_ANDA]
+    cd [NAMA_FOLDER_PROYEK]
+    ```
 
-Manajemen Profil:
+2.  **Konfigurasi Database:**
+    * Buat database baru di MySQL (misalnya `uts_ppk_skm`).
+    * Buka file `src/main/resources/application.properties`.
+    * Sesuaikan nilai `spring.datasource.url`, `spring.datasource.username`, dan `spring.datasource.password` dengan konfigurasi MySQL Anda.
+        ```properties
+        spring.datasource.url=jdbc:mysql://localhost:3306/uts_ppk_skm
+        spring.datasource.username=root
+        spring.datasource.password=password_anda
+        ```
 
-Mahasiswa dapat melihat dan mengedit detail profilnya (Nama, NIM, Kelas).
+3.  **Build Aplikasi:**
+    ```bash
+    mvn clean install
+    ```
 
-Staf Kemahasiswaan dapat melihat dan mengedit detail profilnya (Nama, NIP).
+4.  **Jalankan Aplikasi:**
+    ```bash
+    mvn spring-boot:run
+    ```
+    Atau jalankan dari IDE Anda (misal: IntelliJ IDEA). Aplikasi akan berjalan di `http://localhost:8080`.
 
-(Otomatis) Pembuatan Akun Admin:
+---
 
-Akun admin default (admin@stis.ac.id) dibuat secara otomatis saat aplikasi pertama kali dijalankan.
-
-Teknologi yang Digunakan
-
-Backend: Java, Spring Boot 3.x
-
-Database: MySQL
-
-Akses Data: Spring Data JPA, Hibernate
-
-Keamanan: Spring Security 6.x, JWT (jjwt library)
-
-Validasi: Jakarta Bean Validation (Hibernate Validator)
-
-API Documentation: Springdoc OpenAPI (Swagger UI)
-
-Build Tool: Maven
-
-Utilities: Lombok
-
-Memulai Aplikasi
-
-Prasyarat
-
-Java Development Kit (JDK) 17 atau lebih baru.
-
-Apache Maven 3.6 atau lebih baru.
-
-Server Database MySQL yang sedang berjalan.
-
-Instalasi & Konfigurasi
-
-Clone Repository:
-
-git clone [URL_GITLAB_ANDA]
-cd [NAMA_FOLDER_PROYEK]
-
-
-Konfigurasi Database:
-
-Buat database baru di MySQL (misalnya uts_ppk_skm).
-
-Buka file src/main/resources/application.properties.
-
-Sesuaikan nilai spring.datasource.url, spring.datasource.username, dan spring.datasource.password dengan konfigurasi MySQL Anda.
-
-Build Aplikasi:
-
-mvn clean install
-
-
-Jalankan Aplikasi:
-
-mvn spring-boot:run
-# Atau jalankan dari IDE Anda (misal: IntelliJ IDEA)
-
-
-Aplikasi akan berjalan di http://localhost:8080.
-
-Dokumentasi API
+## 📚 Dokumentasi API
 
 Dokumentasi API interaktif tersedia menggunakan Swagger UI. Setelah aplikasi berjalan, akses URL berikut di browser Anda:
 
-http://localhost:8080/docs/swagger-ui
+`http://localhost:8080/docs/swagger-ui`
 
-Peran (Roles) & Hak Akses
+---
 
-MAHASISWA: Dapat mendaftar, login, melihat/mengedit profil sendiri, membuat pengajuan, melihat riwayat pengajuan sendiri, ganti password.
+## 👤 Peran (Roles) & Hak Akses
 
-KEMAHASISWAAN: Dapat login, melihat/mengedit profil sendiri, melihat semua pengajuan, mengubah status pengajuan, ganti password.
+* **MAHASISWA:** Dapat mendaftar, login, melihat/mengedit profil sendiri, membuat pengajuan, melihat riwayat pengajuan sendiri, ganti password.
+* **KEMAHASISWAAN:** Dapat login, melihat/mengedit profil sendiri, melihat semua pengajuan, mengubah status pengajuan, ganti password.
+* **ADMIN:** Dapat login, melihat semua pengguna, menghapus pengguna (non-admin), melihat semua pengajuan, ganti password.
 
-ADMIN: Dapat login, melihat semua pengguna, menghapus pengguna (non-admin), melihat semua pengajuan, ganti password.
+---
 
-Akun Admin Default
+## 🔑 Akun Admin Default
 
 Saat aplikasi dijalankan pertama kali, akun admin default akan dibuat secara otomatis:
 
-Email: admin@stis.ac.id
-
-Password: admin123
+* **Email:** `admin@stis.ac.id`
+* **Password:** `admin123`
