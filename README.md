@@ -56,12 +56,13 @@ Aplikasi web backend berbasis Spring Boot untuk mengelola alur permintaan Surat 
 
 1.  **Clone Repository:**
     ```bash
-    git clone [URL_GITLAB_ANDA]
+    git clone [git@git.stis.ac.id:222313244/222313244_3si1_uts.git]
     cd [NAMA_FOLDER_PROYEK]
     ```
 
 2.  **Konfigurasi Database:**
-    * Buat database baru di MySQL (misalnya `uts_ppk_skm`).
+    * Buat database baru di MySQL dengan nama `uts_ppk_skm`. 
+    * import file database yang sudah disediakan
     * Buka file `src/main/resources/application.properties`.
     * Sesuaikan nilai `spring.datasource.url`, `spring.datasource.username`, dan `spring.datasource.password` dengan konfigurasi MySQL Anda.
         ```properties
