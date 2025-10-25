@@ -60,7 +60,7 @@ public class MahasiswaController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Profil berhasil diperbarui",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
-                            schema = @Schema(implementation = ProfilMahasiswa.class))), // Sesuai return type Anda
+                            schema = @Schema(implementation = ProfilMahasiswa.class))),
             @ApiResponse(responseCode = "400", description = "Data input tidak valid", content = @Content),
             @ApiResponse(responseCode = "401", description = "Unauthorized - Token tidak valid", content = @Content),
             @ApiResponse(responseCode = "403", description = "Forbidden - Bukan role MAHASISWA", content = @Content),
@@ -77,7 +77,7 @@ public class MahasiswaController {
 
         return ResponseEntity
                 .status(HttpStatus.OK)
-                .body(new ProfilMahasiswa("Profil Mahasiswa berhasil di edit", "200")); // Sesuai return Anda
+                .body(new ProfilMahasiswa("Profil Mahasiswa berhasil di edit", "200"));
     }
 }
 

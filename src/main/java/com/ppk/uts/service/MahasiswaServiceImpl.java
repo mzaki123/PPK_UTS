@@ -36,8 +36,11 @@ public class MahasiswaServiceImpl implements MahasiswaService {
         User user = userRepository.findByEmail(email);
         Mahasiswa mahasiswa = mahasiswaRepository.findByUser(user);
 
-        if (dto.getNama() != null && dto.getNama().isBlank()) {
-            throw new IllegalArgumentException("Nama tidak boleh kosong");
+        if (dto.getNama() != null) {
+            if (dto.getNama().isBlank()) {
+                throw new IllegalArgumentException("Nama tidak boleh hanya berisi spasi");
+            }
+            mahasiswa.setNama(dto.getNama());
         }
 
         if (dto.getNim() != null) mahasiswa.setNim(dto.getNim());
