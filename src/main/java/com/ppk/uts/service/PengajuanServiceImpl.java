@@ -44,7 +44,7 @@ public class PengajuanServiceImpl implements PengajuanService {
         Pengajuan pengajuan = Pengajuan.builder()
                 .tujuan_surat(requestDto.getTujuanSurat())
                 .file_pendukung(requestDto.getFilePendukung())
-                .tanggal_pengajuan(LocalDate.now().toString()) // <-- Set tanggal otomatis
+                .tanggal_pengajuan(LocalDate.now().toString()) //Set tanggal otomatis
                 .status(Status.DIAJUKAN) // Set status otomatis
                 .mahasiswa(mahasiswa) // Tautkan ke Mahasiswa
                 .kemahasiswaan(null) //Staf belum proses, jadi null

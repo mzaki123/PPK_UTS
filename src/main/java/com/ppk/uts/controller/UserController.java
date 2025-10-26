@@ -38,11 +38,11 @@ public class UserController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Password berhasil diubah",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
-                            schema = @Schema(implementation = RequestChangePassword.class))), // Sesuai return Anda
+                            schema = @Schema(implementation = RequestChangePassword.class))),
             @ApiResponse(responseCode = "400", description = "Data input tidak valid (misal: password baru < 6) atau Password lama salah", content = @Content),
             @ApiResponse(responseCode = "401", description = "Unauthorized - Token tidak valid", content = @Content),
-            @ApiResponse(responseCode = "404", description = "User tidak ditemukan", content = @Content), // Jika service throw exception
-            @ApiResponse(responseCode = "500", description = "Password baru sama dengan password lama", content = @Content) // Jika service throw exception
+            @ApiResponse(responseCode = "404", description = "User tidak ditemukan", content = @Content),
+            @ApiResponse(responseCode = "500", description = "Password baru sama dengan password lama", content = @Content)
     })
 
     @PostMapping("/changepassword")
@@ -80,11 +80,11 @@ public class UserController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "User berhasil dihapus",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
-                            schema = @Schema(implementation = RequestAcountDelete.class))), // Sesuai return Anda
+                            schema = @Schema(implementation = RequestAcountDelete.class))),
             @ApiResponse(responseCode = "401", description = "Unauthorized - Token tidak valid", content = @Content),
             @ApiResponse(responseCode = "403", description = "Forbidden - Bukan role ADMIN", content = @Content),
             @ApiResponse(responseCode = "404", description = "User dengan ID tersebut tidak ditemukan", content = @Content),
-            @ApiResponse(responseCode = "500", description = "Tidak diizinkan menghapus akun ADMIN", content = @Content) // Jika service throw exception
+            @ApiResponse(responseCode = "500", description = "Tidak diizinkan menghapus akun ADMIN", content = @Content)
     })
 
     @DeleteMapping("/users/{id}")

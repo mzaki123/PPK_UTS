@@ -35,7 +35,7 @@ public class PengajuanController {
 
     @Operation(summary = "Buat Pengajuan Baru (Mahasiswa)", description = "Mahasiswa membuat pengajuan surat keterangan aktif baru.")
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Pengajuan berhasil dibuat", // Sesuai return Anda
+            @ApiResponse(responseCode = "200", description = "Pengajuan berhasil dibuat",
                     content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
                             schema = @Schema(implementation = RequestPengajuan.class))),
             @ApiResponse(responseCode = "400", description = "Data input tidak valid", content = @Content),
@@ -49,11 +49,11 @@ public class PengajuanController {
             @Valid @RequestBody PengajuanRequestDto requestDto) {
 
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
-        pengajuanService.createPengajuan(email, requestDto); // Memanggil service
+        pengajuanService.createPengajuan(email, requestDto);
 
         return ResponseEntity
                 .status(HttpStatus.OK)
-                .body(new RequestPengajuan("Surat Keterangan Mahasiswa Aktif Berhasil Di ajukan", "200")); // Sesuai return Anda
+                .body(new RequestPengajuan("Surat Keterangan Mahasiswa Aktif Berhasil Di ajukan", "200"));
     }
 
     @Operation(summary = "Lihat Riwayat Pengajuan Saya (Mahasiswa)", description = "Mahasiswa melihat daftar semua pengajuan yang pernah dibuat.")
@@ -100,19 +100,19 @@ public class PengajuanController {
             @ApiResponse(responseCode = "401", description = "Unauthorized - Token tidak valid", content = @Content),
             @ApiResponse(responseCode = "403", description = "Forbidden - Bukan role KEMAHASISWAAN atau ADMIN", content = @Content),
             @ApiResponse(responseCode = "404", description = "Pengajuan atau Profil Kemahasiswaan tidak ditemukan", content = @Content),
-            @ApiResponse(responseCode = "500", description = "Gagal memperbarui (misal: pengajuan sudah final)", content = @Content) // Jika pakai RuntimeException
+            @ApiResponse(responseCode = "500", description = "Gagal memperbarui (misal: pengajuan sudah final)", content = @Content)
     })
     @PatchMapping("/pengajuan/{id}")
     @PreAuthorize("hasRole('KEMAHASISWAAN') or hasRole('ADMIN')")
     public ResponseEntity<PengajuanResponseDto> updateStatusPengajuan(
-            @Parameter(description = "ID dari pengajuan yang akan diupdate statusnya", required = true) // Deskripsi path variable
+            @Parameter(description = "ID dari pengajuan yang akan diupdate statusnya", required = true)
             @PathVariable("id") Long pengajuanId,
             @Valid @RequestBody PengajuanUpdateStatusDto updateDto) {
 
         String emailStaf = SecurityContextHolder.getContext().getAuthentication().getName();
 
         PengajuanResponseDto updatedPengajuan = pengajuanService.updateStatusPengajuan(pengajuanId, emailStaf, updateDto);
-        return ResponseEntity.ok(updatedPengajuan); // Sesuai return Anda
+        return ResponseEntity.ok(updatedPengajuan);
     }
 }
 
