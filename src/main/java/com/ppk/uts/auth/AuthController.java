@@ -59,6 +59,7 @@ public class AuthController {
             );
 
             String accessToken = jwtUtil.generateAccessToken(authentication);
+
             AuthResponse response = new AuthResponse(request.getEmail(), accessToken);
 
             return ResponseEntity.ok().body(response);
